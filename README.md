@@ -1,10 +1,5 @@
 # MicroSteel Pipeline — Person A Infra
 
-This is not a narrative of things that were run once and reported. Every
-number in `outputs/AUDIT_REPORT.md` is regenerated from the raw dataset
-every time you run `run_all.py`. If you change the dataset, rerun it, and
-trust the new report — don't trust anything written in chat about it.
-
 ## Project structure
 
 ```
