@@ -1,0 +1,80 @@
+
+# MicroSteel — Person C: Attention U-Net
+# Isolated configuration. Original config.yaml remains unchanged.
+
+paths:
+  data_root: "/content/drive/MyDrive/microsteel-rare-class-segmentation/microsteel_dataset"
+  evidence_dir: "./evidence_personC"
+  output_dir: "./outputs_personC"
+
+# Rare class under study
+rare_class:
+  id: 2
+  name: "TiN"
+
+# Verified class membership by processing type
+expected_type_class_membership:
+  I: ["Alpha", "TiB2", "TiN", "FeTiB"]
+  II: ["Alpha", "TiB2", "TiN"]
+  III: ["Alpha", "TiB2", "TiN", "Fe2B"]
+
+expected_pixel_pct:
+  Alpha: 74.0
+  TiB2: 6.0
+  FeTiB: 9.0
+  Fe2B: 10.0
+  TiN: 0.17
+
+expected_counts_per_paper:
+  I: 29
+  II: 17
+  III: 36
+  total_labels: 82
+
+# Patch configuration — verified by audit
+patching:
+  patch_size: 256
+  stride: 128
+
+# TiN-aware pixel-content weighted sampling
+sampler:
+  mode: "pixel_weighted"
+  target_tin_pixel_multiplier: 2.0
+  max_tin_pixel_fraction: 0.004
+  weight_cap_percentile: 90
+  legacy_presence_binary_target: 0.5
+
+# Class-weighted cross-entropy
+loss:
+  scheme: "inverse_sqrt_freq"
+  effective_number_beta: 0.999999
+
+# Training configuration
+training:
+  batch_size: 4
+  learning_rate: 0.0001
+  epochs: 30
+  smoke_test_epochs: 2
+  early_stopping_patience: 8
+  lr_patience: 3
+  augment: true
+  seed: 0
+
+  # Attention U-Net settings
+  attention_unet_base_ch: 16
+
+  # Retained for compatibility with the shared model factory.
+  deeplab_encoder_weights: "imagenet"
+
+# Person C experiment grid:
+# Attention U-Net, Types I and III, four configurations each.
+experiment_grid_personC:
+  - {run_id: "I-AUN-B",   architecture: "AttentionUNet", true_type: "I",   configuration: "baseline"}
+  - {run_id: "I-AUN-P",   architecture: "AttentionUNet", true_type: "I",   configuration: "patch"}
+  - {run_id: "I-AUN-L",   architecture: "AttentionUNet", true_type: "I",   configuration: "loss"}
+  - {run_id: "I-AUN-PL",  architecture: "AttentionUNet", true_type: "I",   configuration: "both"}
+
+  - {run_id: "III-AUN-B",  architecture: "AttentionUNet", true_type: "III", configuration: "baseline"}
+  - {run_id: "III-AUN-P",  architecture: "AttentionUNet", true_type: "III", configuration: "patch"}
+  - {run_id: "III-AUN-L",  architecture: "AttentionUNet", true_type: "III", configuration: "loss"}
+  - {run_id: "III-AUN-PL", architecture: "AttentionUNet", true_type: "III", configuration: "both"}

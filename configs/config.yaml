@@ -10,7 +10,7 @@ paths:
   # it is not a placeholder to leave as-is. On Windows, use forward
   # slashes or a raw string, e.g. "C:/Users/you/microsteel_dataset" or
   # "C:\\Users\\you\\microsteel_dataset" (double backslashes).
-  data_root: "./microsteel_dataset"   # contains images_class*/, labels/, splits/
+  data_root: "/content/drive/MyDrive/microsteel-rare-class-segmentation/microsteel_dataset"
   evidence_dir: "./evidence"
   output_dir: "./outputs"
 
