@@ -1,0 +1,23 @@
+{
+  "run_id": "II-DL-PL-COLAB",
+  "architecture": "DeepLabV3Plus",
+  "configuration": "both",
+  "true_type": "II",
+  "smoke_test": false,
+  "train_time_seconds": 721.8,
+  "eval_time_seconds": 28.8,
+  "checkpoint_path": "./outputs/training_runs/II-DL-PL-COLAB/best_checkpoint.pt",
+  "checkpoint_metadata": {
+    "architecture": "DeepLabV3Plus",
+    "configuration": "both",
+    "true_type": "II",
+    "trained_epoch": 24,
+    "val_loss_at_checkpoint": 0.13215022751440605
+  },
+  "n_epochs_run": 30,
+  "best_val_loss": 0.13215022751440605,
+  "n_test_images": 3,
+  "results_written_to": [
+    "./outputs/results/Type_II/DeepLabV3Plus/both"
+  ]
+}

@@ -67,7 +67,7 @@ def run(config: dict) -> dict:
             for col in colors:
                 rgb_to_int[col].add(v)
 
-    # --- Step 1: consistency hard-check ---
+    # --- Step 1: consistency between integer mask values and RGB annotation colours---
     inconsistent_int = {i: list(c) for i, c in int_to_rgb.items() if len(c) > 1}
     inconsistent_rgb = {str(c): list(i) for c, i in rgb_to_int.items() if len(i) > 1}
     codebook_is_consistent = not inconsistent_int and not inconsistent_rgb
@@ -87,11 +87,12 @@ def run(config: dict) -> dict:
             ),
         }
 
-    # --- Step 2 & 3: match codes to phase names ---
+    # --- Some phases are expected only in certain processing types. ---
     total_px = sum(global_px.values())
     global_pct = {i: 100.0 * px / total_px for i, px in global_px.items()}
 
     # invert expected_membership: phase_name -> set of types it's expected in
+    #FeTiB is expected in Type I.
     phase_to_types = defaultdict(set)
     for type_name, phases in expected_membership.items():
         for phase in phases:
@@ -104,12 +105,12 @@ def run(config: dict) -> dict:
     # sort codes by how "unique" their signature is (fewest candidate phases first)
     # to resolve unambiguous matches before ambiguous ones
     code_signature = {i: presence[i] for i in presence}
-
+    #compared global pixel shares against the expected phase distribution#
     def candidate_phases_for(sig):
         return [p for p, types in phase_to_types.items() if types == sig and p not in used_phases]
 
     codes_sorted = sorted(code_signature, key=lambda i: len(candidate_phases_for(code_signature[i])))
-
+    
     for code in codes_sorted:
         sig = code_signature[code]
         candidates = candidate_phases_for(sig)

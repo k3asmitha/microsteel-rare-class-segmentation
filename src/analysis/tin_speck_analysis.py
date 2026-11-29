@@ -43,7 +43,7 @@ def get_tin_components(label_arr, rare_id):
         comps.append({"area": area, "h": h, "w": w, "max_dim": max(h, w)})
     return comps
 
-
+#Summarizes a list of measurements 
 def percentiles(values, ps=(0, 10, 50, 90, 95, 99, 100)):
     if not values:
         return {p: None for p in ps}

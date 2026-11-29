@@ -1,0 +1,104 @@
+{
+  "n_images": 3,
+  "iou_agg": {
+    "0": {
+      "mean": 0.9342749246090799,
+      "n_included": 3,
+      "n_excluded_absent_from_both": 0,
+      "n_total_images": 3
+    },
+    "1": {
+      "mean": 0.756089009102198,
+      "n_included": 3,
+      "n_excluded_absent_from_both": 0,
+      "n_total_images": 3
+    },
+    "2": {
+      "mean": 0.4775743991149544,
+      "n_included": 3,
+      "n_excluded_absent_from_both": 0,
+      "n_total_images": 3
+    },
+    "3": {
+      "mean": null,
+      "n_included": 0,
+      "n_excluded_absent_from_both": 3,
+      "n_total_images": 3
+    },
+    "4": {
+      "mean": null,
+      "n_included": 0,
+      "n_excluded_absent_from_both": 3,
+      "n_total_images": 3
+    }
+  },
+  "f1_agg": {
+    "0": {
+      "mean": 0.8132966957874834,
+      "n_included": 3,
+      "n_excluded_absent_from_both": 0,
+      "n_total_images": 3
+    },
+    "1": {
+      "mean": 0.8222253009901235,
+      "n_included": 3,
+      "n_excluded_absent_from_both": 0,
+      "n_total_images": 3
+    },
+    "2": {
+      "mean": 0.7194790492020638,
+      "n_included": 3,
+      "n_excluded_absent_from_both": 0,
+      "n_total_images": 3
+    },
+    "3": {
+      "mean": null,
+      "n_included": 0,
+      "n_excluded_absent_from_both": 3,
+      "n_total_images": 3
+    },
+    "4": {
+      "mean": null,
+      "n_included": 0,
+      "n_excluded_absent_from_both": 3,
+      "n_total_images": 3
+    }
+  },
+  "hd95_agg": {
+    "0": {
+      "mean_computed": 28.184536036036295,
+      "n_computed": 3,
+      "n_missed_entirely": 0,
+      "n_false_positive_only": 0,
+      "n_absent_from_both": 0
+    },
+    "1": {
+      "mean_computed": 27.40215072605612,
+      "n_computed": 3,
+      "n_missed_entirely": 0,
+      "n_false_positive_only": 0,
+      "n_absent_from_both": 0
+    },
+    "2": {
+      "mean_computed": 102.57038603135747,
+      "n_computed": 3,
+      "n_missed_entirely": 0,
+      "n_false_positive_only": 0,
+      "n_absent_from_both": 0
+    },
+    "3": {
+      "mean_computed": null,
+      "n_computed": 0,
+      "n_missed_entirely": 0,
+      "n_false_positive_only": 0,
+      "n_absent_from_both": 3
+    },
+    "4": {
+      "mean_computed": null,
+      "n_computed": 0,
+      "n_missed_entirely": 0,
+      "n_false_positive_only": 0,
+      "n_absent_from_both": 3
+    }
+  }
+}

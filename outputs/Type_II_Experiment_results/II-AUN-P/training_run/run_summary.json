@@ -1,0 +1,23 @@
+{
+  "run_id": "II-AUN-P-COLAB",
+  "architecture": "AttentionUNet",
+  "configuration": "patch",
+  "true_type": "II",
+  "smoke_test": false,
+  "train_time_seconds": 737.1,
+  "eval_time_seconds": 40.2,
+  "checkpoint_path": "./outputs/training_runs/II-AUN-P-COLAB/best_checkpoint.pt",
+  "checkpoint_metadata": {
+    "architecture": "AttentionUNet",
+    "configuration": "patch",
+    "true_type": "II",
+    "trained_epoch": 28,
+    "val_loss_at_checkpoint": 0.12367529740246634
+  },
+  "n_epochs_run": 30,
+  "best_val_loss": 0.12367529740246634,
+  "n_test_images": 3,
+  "results_written_to": [
+    "./outputs/results/Type_II/AttentionUNet/patch"
+  ]
+}

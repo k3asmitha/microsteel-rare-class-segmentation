@@ -1,17 +1,7 @@
 """
 dataset.py
 ===========
-Core patch extraction: given a manifest row + patch bbox, return the actual
-(image_patch, label_patch) numpy arrays. This is deliberately
-framework-agnostic (returns numpy, not torch tensors) so it's testable here
-without a torch install, and reusable regardless of which architecture
-(DeepLabV3+ or Attention U-Net) consumes it.
-
-extract_patch() applies the crop rule from the manifest (image is cropped
-to the label's height BEFORE slicing out the patch) -- this is the same
-crop_target_height/width already verified in a03_geometry_audit and used by
-patch_index_builder.py. Getting this wrong here would silently misalign
-every patch even though the manifest itself is correct.
+This file is the data-loading bridge between your raw microscope files on disk and your neural networks 
 """
 
 import os

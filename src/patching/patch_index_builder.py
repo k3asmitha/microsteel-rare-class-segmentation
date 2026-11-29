@@ -1,20 +1,7 @@
 """
 patch_index_builder.py
 ========================
-Builds outputs/patch_index.csv: one row per patch (not per image). This is
-what the weighted sampler and training dataloader actually read from.
-
-Patches are NOT extracted to disk as separate image files -- only their
-coordinates and per-class pixel stats are indexed here. The actual pixel
-crop happens at training time (see dataset.py), from the manifest's
-image_path/label_path. This avoids inflating disk usage ~44x (avg patches
-per image) for a dataset this size.
-
-Uses compute_patch_origins from grid.py -- the SAME function used by
-tin_speck_analysis.py's fragmentation simulation. This is deliberate: if
-these were two separate implementations, the "0% fragmentation" guarantee
-measured during patch-size selection would not actually describe the
-patches produced here.
+Builds outputs/patch_index.csv: one row per patch (not per image). 
 """
 
 import csv
@@ -37,6 +24,7 @@ def build_patch_index(config: dict):
     patch_size = config["patching"]["patch_size"]
     stride = config["patching"]["stride"]
     rare_name = config["rare_class"]["name"]
+#Reads the image's cropped dimensions from the manifest
 
     manifest_path = os.path.join(out_dir, "manifest.csv")
     codebook_path = os.path.join(out_dir, "class_codebook.json")
@@ -50,6 +38,7 @@ def build_patch_index(config: dict):
     patch_id = 0
 
     for img_row in image_rows:
+        #Checks that the label dimensions match the manifest's expected dimensions
         H = int(img_row["crop_target_height"])
         W = int(img_row["crop_target_width"])
         label_arr = np.array(Image.open(os.path.join(data_root, img_row["label_path"])))
@@ -57,7 +46,7 @@ def build_patch_index(config: dict):
             f"{img_row['stem']}: label array shape {label_arr.shape} != "
             f"manifest crop_target ({H},{W}) -- manifest and raw file have drifted."
         )
-
+        #Calls compute_patch_origins() to obtain patch coordinates
         origins = compute_patch_origins(H, W, patch_size, stride)
 
         for (y0, x0) in origins:

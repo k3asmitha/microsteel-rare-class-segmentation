@@ -1,29 +1,9 @@
 """
 sampler.py
 ===========
-RESOLVED: this module previously offered a binary "contains any TiN pixel"
-oversampling target, which was found to be a near no-op (see git history /
-prior AUDIT_REPORT.md runs) -- with 50% patch overlap, ~51% of train patches
-already contain at least one TiN pixel with ZERO oversampling, some from a
-single overlap-sliver pixel rather than real speck content.
+pixel-content-based sampling--How many TiN pixels does this patch contain?
 
-ADOPTED APPROACH: sample proportional to each patch's actual TiN PIXEL
-CONTENT (a continuous quantity), not a presence/absence flag. This avoids
-needing an arbitrary hard pixel-count cutoff -- a hard threshold risks
-excluding genuinely tiny real specks (some real specks are only a handful
-of pixels in total area; see tin_speck_analysis's area p0/p10). Weight is
-capped at a configured percentile among TiN-containing patches so a few
-unusually large patches can't dominate every draw (verified below by an
-explicit concentration check, not assumed).
 
-Target is expressed as target_tin_pixel_fraction: the fraction of PIXELS
-seen per training epoch that are TiN. This is what actually drives gradient
-signal, unlike "fraction of patches touched" which heavy overlap can
-inflate independent of true rarity (exactly the bug found earlier).
-
-This module still reports the legacy binary-presence approach alongside the
-new one, so the "before vs after" comparison in the audit report is visible
-rather than silently disappearing.
 """
 
 import csv
@@ -69,34 +49,11 @@ def compute_weights_presence_binary(patch_rows: list, target_tin_fraction) -> li
 
 def compute_weights_pixel_weighted(patch_rows: list, target_tin_pixel_fraction: float,
                                     patch_size: int, cap_percentile: float = 90.0) -> dict:
-    """Returns dict with 'weights' (list, aligned to patch_rows) plus the
-    solved parameters, so the derivation is inspectable rather than opaque.
-
-    Model: weight_i = 1.0 + k * capped_tin_i, where capped_tin_i is each
-    patch's TiN pixel count clipped at the cap_percentile among
-    TiN-containing patches (capping controls DIVERSITY -- prevents a few
-    mega-patches from dominating every draw). Solve k so that, under
-    sampling proportional to these weights, the expected fraction of pixels
-    drawn that are TRUE (uncapped) TiN pixels equals the target -- this must
-    use the TRUE tin_i in the objective, not the capped value, or the solved
-    k will systematically undershoot the true achieved fraction whenever
-    capping is actually binding (verified: an earlier version of this
-    function solved against capped_i on both sides and simulation showed a
-    consistent ~15-20% overshoot vs the nominal target -- this version fixes
-    that by keeping true tin_i in the objective while still using capped_i
-    to shape the weights).
-
-    Derivation:
-      E[tin_frac] = sum(w_i * tin_i) / (patch_size^2 * sum(w_i))
-      w_i = 1 + k*t_i   (t_i = capped tin count, used ONLY for weight shape)
-      tin_i = TRUE uncapped tin pixel count (used for the actual objective)
-
-      sum(w_i*tin_i) = sum(tin_i) + k*sum(t_i*tin_i)
-      sum(w_i)        = N + k*sum(t_i)
-
-      Setting E[tin_frac] = target and solving for k:
-        k = (target*patch_size^2*N - sum(tin_i))
-            / (sum(t_i*tin_i) - target*patch_size^2*sum(t_i))
+    """Patches with no TiN receive a baseline weight. 
+    Patches with more TiN receive higher weights. 
+    Extremely TiN-dense patches are capped so a few patches do not dominate training
+    Without a cap, those few patches could receive very high sampling weights. The model would repeatedly see similar
+    regions instead of learning from a diverse set of patches.
     """
     tin_counts = np.array([int(r["tin_pixel_count"]) for r in patch_rows], dtype=float)
     positive_counts = tin_counts[tin_counts > 0]
@@ -137,15 +94,11 @@ def compute_weights_pixel_weighted(patch_rows: list, target_tin_pixel_fraction: 
     }
 
 
-
+#fings k for each type \(k\) = scaling factor calculated by the sampler
+#Because the three types have different class distributions and different natural TiN pixel fractions. 
+# A global target could be infeasible for one type or could overcorrect another.
 def resolve_type_specific_target(patch_rows: list, target_multiplier: float = 2.0,
                                  max_target_fraction: float = 0.004) -> dict:
-    """Derive the TiN pixel-fraction target from this type's own train pool.
-
-    Target = target_multiplier * natural TiN pixel fraction, capped by the
-    dataset-specific maximum so the closed-form sampler solver remains
-    feasible and does not collapse onto a tiny set of patches.
-    """
     if not patch_rows:
         raise ValueError("Cannot derive a sampler target from an empty patch pool.")
     if target_multiplier <= 1.0:
@@ -176,8 +129,8 @@ def resolve_type_specific_target(patch_rows: list, target_multiplier: float = 2.
 def simulate_pixel_fraction(patch_rows: list, weights: list, patch_size: int,
                              n_draws: int, seed: int = 0) -> dict:
     """Draws n_draws patches with replacement per the given weights and
-    measures the ACTUAL empirical fraction of pixels that are TiN --
-    the real quantity we care about, not the binary hit-rate."""
+        Counts the actual TiN pixels in the selected patches.
+        Calculates the empirical TiN pixel fraction."""
     rng = random.Random(seed)
     tin_counts = [int(r["tin_pixel_count"]) for r in patch_rows]
 
@@ -195,10 +148,9 @@ def simulate_pixel_fraction(patch_rows: list, weights: list, patch_size: int,
 
 
 def measure_concentration(patch_rows: list, weights: list) -> dict:
-    """What fraction of total sampling PROBABILITY MASS comes from the
-    top-K% highest-weighted patches? Guards against the oversampling
-    collapsing onto a handful of mega-patches, which would hurt training
-    diversity even if the average achieved pixel fraction looks correct."""
+    """Sorts patches by sampling weight.
+    Measures how much of the total sampling probability is concentrated in the highest-weighted patches.
+    Reports the probability mass held by the top 1%, 5%, 10% and 25%."""
     weights_arr = np.array(weights)
     total = weights_arr.sum()
     sorted_w = np.sort(weights_arr)[::-1]
