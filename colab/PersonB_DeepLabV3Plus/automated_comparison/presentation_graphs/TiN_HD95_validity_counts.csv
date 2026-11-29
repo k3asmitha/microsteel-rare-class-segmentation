@@ -1,0 +1,14 @@
+type,configuration,hd95_reason,count
+I,Baseline,absent_from_both,3
+I,Baseline,missed_entirely,2
+I,Patch,absent_from_both,3
+I,Patch,missed_entirely,2
+I,Weighted Loss,absent_from_both,2
+I,Weighted Loss,both_present,2
+I,Weighted Loss,false_positive_only,1
+I,Both,absent_from_both,3
+I,Both,both_present,2
+III,Baseline,both_present,6
+III,Patch,both_present,6
+III,Weighted Loss,both_present,6
+III,Both,both_present,6

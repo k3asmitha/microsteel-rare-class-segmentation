@@ -1,0 +1,9 @@
+type,run_id,absent_from_both,both_present,false_positive_only,missed_entirely
+I,I-DL-B,3,0,0,2
+I,I-DL-BOTH,3,2,0,0
+I,I-DL-L,2,2,1,0
+I,I-DL-P,3,0,0,2
+III,III-DL-B,0,6,0,0
+III,III-DL-BOTH,0,6,0,0
+III,III-DL-L,0,6,0,0
+III,III-DL-P,0,6,0,0

@@ -1,0 +1,9 @@
+run_id,status,details
+I-DL-B,OK,25 per-image/class rows; 5 test images
+I-DL-P,OK,25 per-image/class rows; 5 test images
+I-DL-L,OK,25 per-image/class rows; 5 test images
+I-DL-BOTH,OK,25 per-image/class rows; 5 test images
+III-DL-B,OK,30 per-image/class rows; 6 test images
+III-DL-P,OK,30 per-image/class rows; 6 test images
+III-DL-L,OK,30 per-image/class rows; 6 test images
+III-DL-BOTH,OK,30 per-image/class rows; 6 test images
