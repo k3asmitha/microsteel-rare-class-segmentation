@@ -65,3 +65,17 @@ checkpoints/
 
 # Local experiment archives
 experiment_results/
+# Large experiment artifacts
+*.zip
+
+# Model checkpoints
+*.pth
+*.pt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
