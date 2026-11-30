@@ -1,0 +1,17 @@
+run_id,person,true_type,architecture,configuration,n_test_images,best_val_loss,best_epoch,checkpoint
+I-DL-B,Person B,I,DeepLabV3Plus,baseline,5,0.08522935040176861,30,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-DL-B.pt
+I-DL-P,Person B,I,DeepLabV3Plus,patch,5,0.08736937333430563,19,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-DL-P.pt
+I-DL-L,Person B,I,DeepLabV3Plus,loss,5,0.11392568826438888,26,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-DL-L.pt
+I-DL-BOTH,Person B,I,DeepLabV3Plus,both,5,0.11467089095995539,22,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-DL-BOTH.pt
+III-DL-B,Person B,III,DeepLabV3Plus,baseline,6,0.24817905985290492,12,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-DL-B.pt
+III-DL-P,Person B,III,DeepLabV3Plus,patch,6,0.2504996013226388,15,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-DL-P.pt
+III-DL-L,Person B,III,DeepLabV3Plus,loss,6,0.3138236436474172,16,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-DL-L.pt
+III-DL-BOTH,Person B,III,DeepLabV3Plus,both,6,0.33189737570436695,25,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-DL-BOTH.pt
+I-AUN-B,Person C,I,AttentionUNet,baseline,5,0.09191015640658046,30,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-AUN-B.pt
+I-AUN-P,Person C,I,AttentionUNet,patch,5,0.08878986023011662,30,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-AUN-P.pt
+I-AUN-L,Person C,I,AttentionUNet,loss,5,0.1130723019559232,26,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-AUN-L.pt
+I-AUN-PL,Person C,I,AttentionUNet,both,5,0.11102399478356044,21,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_I/I-AUN-PL.pt
+III-AUN-B,Person C,III,AttentionUNet,baseline,6,0.21823795766958706,28,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-AUN-B.pt
+III-AUN-P,Person C,III,AttentionUNet,patch,6,0.24139935108302515,17,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-AUN-P.pt
+III-AUN-L,Person C,III,AttentionUNet,loss,6,0.2721802691304231,28,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-AUN-L.pt
+III-AUN-PL,Person C,III,AttentionUNet,both,6,0.2889491815733004,17,/content/drive/MyDrive/microsteel-rare-class-segmentation/combined_comparison/candidate_checkpoints/Type_III/III-AUN-PL.pt

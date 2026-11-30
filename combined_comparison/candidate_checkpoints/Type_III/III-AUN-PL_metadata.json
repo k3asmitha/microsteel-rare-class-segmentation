@@ -1,0 +1,23 @@
+{
+  "run_id": "III-AUN-PL",
+  "architecture": "AttentionUNet",
+  "configuration": "both",
+  "true_type": "III",
+  "smoke_test": false,
+  "train_time_seconds": 1824.3,
+  "eval_time_seconds": 74.3,
+  "checkpoint_path": "./outputs_personC/training_runs/III-AUN-PL/best_checkpoint.pt",
+  "checkpoint_metadata": {
+    "architecture": "AttentionUNet",
+    "configuration": "both",
+    "true_type": "III",
+    "trained_epoch": 17,
+    "val_loss_at_checkpoint": 0.2889491815733004
+  },
+  "n_epochs_run": 25,
+  "best_val_loss": 0.2889491815733004,
+  "n_test_images": 6,
+  "results_written_to": [
+    "./outputs_personC/results/Type_III/AttentionUNet/both"
+  ]
+}

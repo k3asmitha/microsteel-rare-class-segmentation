@@ -1,0 +1,23 @@
+{
+  "run_id": "III-DL-L",
+  "architecture": "DeepLabV3Plus",
+  "configuration": "loss",
+  "true_type": "III",
+  "smoke_test": false,
+  "train_time_seconds": 1659.3,
+  "eval_time_seconds": 57.9,
+  "checkpoint_path": "./outputs/training_runs/III-DL-L/best_checkpoint.pt",
+  "checkpoint_metadata": {
+    "architecture": "DeepLabV3Plus",
+    "configuration": "loss",
+    "true_type": "III",
+    "trained_epoch": 16,
+    "val_loss_at_checkpoint": 0.3138236436474172
+  },
+  "n_epochs_run": 24,
+  "best_val_loss": 0.3138236436474172,
+  "n_test_images": 6,
+  "results_written_to": [
+    "./outputs/results/Type_III/DeepLabV3Plus/loss"
+  ]
+}
